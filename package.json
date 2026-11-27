@@ -1,0 +1,34 @@
+{
+  "name": "yangi-video-downloader-bot",
+  "version": "1.0.0",
+  "description": "A Telegram bot that downloads videos from Instagram, Terabox, TikTok, and other social media platforms",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "nodemon bot.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "video",
+    "downloader",
+    "instagram",
+    "terabox",
+    "tiktok",
+    "facebook",
+    "twitter",
+    "youtube"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-telegram-bot-api": "^0.65.1",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
