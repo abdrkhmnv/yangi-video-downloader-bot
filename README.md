@@ -1,204 +1,123 @@
-# Telegram Video Downloader Bot 🎥
+<div align="center">
 
-A powerful Telegram bot that downloads videos from various social media platforms including Instagram, Terabox, TikTok, Facebook, Twitter/X, YouTube, and more!
+# 🎥 Video Downloader Bot
 
-## Features ✨
+**A Telegram bot that fetches videos from social media by link**
 
-- 📱 **Multi-Platform Support**: Download videos from:
-  - Instagram (Posts, Reels, Stories)
-  - Terabox
-  - TikTok
-  - Facebook
-  - Twitter/X
-  - YouTube
-  - Reddit
-  - Pinterest
-  - And more!
+![Status](https://img.shields.io/badge/status-in%20development-orange)
+![Node.js](https://img.shields.io/badge/Node.js-16%2B-339933?logo=nodedotjs&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram-Bot-26A5E4?logo=telegram&logoColor=white)
+![RapidAPI](https://img.shields.io/badge/API-RapidAPI-0055DA)
 
-- 🚀 **Easy to Use**: Just send a link and get your video
-- ⚡ **Fast Processing**: Quick video downloads
-- 🔒 **Privacy Focused**: No data storage, real-time processing
-- 💯 **Free & Open Source**
-
-## Prerequisites 📋
-
-Before you begin, ensure you have:
-
-- Node.js (v14 or higher)
-- npm or yarn
-- A Telegram Bot Token (from [@BotFather](https://t.me/botfather))
-- (Optional) RapidAPI Key for better download quality
-
-## Installation 🛠️
-
-1. **Clone or download this project**
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Configure the bot**:
-   
-   Open `config.js` and add your Telegram Bot Token:
-   ```javascript
-   TELEGRAM_BOT_TOKEN: 'YOUR_BOT_TOKEN_HERE'
-   ```
-
-   Or create a `.env` file:
-   ```env
-   TELEGRAM_BOT_TOKEN=your_bot_token_here
-   RAPIDAPI_KEY=your_rapidapi_key_here (optional)
-   ```
-
-## Getting Your Bot Token 🤖
-
-1. Open Telegram and search for [@BotFather](https://t.me/botfather)
-2. Send `/newbot` command
-3. Follow the instructions to create your bot
-4. Copy the token provided by BotFather
-5. Paste it in `config.js` or `.env` file
-
-## Getting RapidAPI Key (Optional) 🔑
-
-For better download quality and reliability:
-
-1. Go to [RapidAPI](https://rapidapi.com/)
-2. Sign up for a free account
-3. Subscribe to these APIs (free tier available):
-   - Instagram Downloader
-   - Terabox Downloader
-   - TikTok Downloader
-   - Social Media Video Downloader
-4. Copy your API key
-5. Add it to `config.js` or `.env` file
-
-## Usage 🚀
-
-1. **Start the bot**:
-   ```bash
-   npm start
-   ```
-
-   For development with auto-restart:
-   ```bash
-   npm run dev
-   ```
-
-2. **Open Telegram** and search for your bot
-
-3. **Send a video link** from any supported platform
-
-4. **Wait for the download** and receive your video!
-
-## Bot Commands 📝
-
-- `/start` - Start the bot and see welcome message
-- `/help` - Get help and see supported platforms
-- `/about` - About the bot
-
-## How It Works 🔧
-
-1. User sends a video link to the bot
-2. Bot detects the platform (Instagram, Terabox, etc.)
-3. Bot fetches the video using appropriate API
-4. Bot sends the video back to the user
-
-## Project Structure 📁
-
-```
-telegram-video-downloader/
-├── bot.js              # Main bot logic
-├── config.js           # Configuration settings
-├── downloaders.js      # Video download handlers
-├── package.json        # Dependencies
-├── README.md          # Documentation
-└── downloads/         # Temporary download folder (auto-created)
-```
-
-## Supported Platforms 🌐
-
-✅ Instagram
-✅ Terabox
-✅ TikTok
-✅ Facebook
-✅ Twitter/X
-✅ YouTube
-✅ Reddit
-✅ Pinterest
-
-## Troubleshooting 🔍
-
-### Bot not responding
-- Check if your bot token is correct
-- Make sure the bot is running (`npm start`)
-- Check your internet connection
-
-### Download fails
-- Verify the link is valid and accessible
-- Some platforms may block private content
-- Try getting a RapidAPI key for better reliability
-
-### "Platform not supported" error
-- Make sure the URL is from a supported platform
-- Check if the URL format is correct
-
-## Limitations ⚠️
-
-- Telegram bots can only send files up to 50MB
-- Some platforms may have restrictions on private content
-- Download speed depends on your internet connection
-- Free API tiers have rate limits
-
-## Deployment Options 🌍
-
-### Local Machine
-```bash
-npm start
-```
-
-### Cloud Platforms
-- **Heroku**: Deploy using Git
-- **Railway**: Connect GitHub repo
-- **Render**: Deploy from GitHub
-- **VPS**: Use PM2 for process management
-
-### Using PM2 (Recommended for VPS)
-```bash
-npm install -g pm2
-pm2 start bot.js --name telegram-bot
-pm2 save
-pm2 startup
-```
-
-## Contributing 🤝
-
-Contributions are welcome! Feel free to:
-- Report bugs
-- Suggest new features
-- Submit pull requests
-- Improve documentation
-
-## License 📄
-
-This project is licensed under the MIT License.
-
-## Disclaimer ⚖️
-
-This bot is for educational purposes only. Please respect copyright laws and terms of service of the platforms you're downloading from. Only download content you have permission to download.
-
-## Support 💬
-
-If you encounter any issues or have questions:
-1. Check the troubleshooting section
-2. Review the documentation
-3. Open an issue on GitHub
-
-## Credits 🙏
-
-- Built with [node-telegram-bot-api](https://github.com/yagop/node-telegram-bot-api)
-- Uses various RapidAPI services for video downloads
+</div>
 
 ---
 
-**Happy Downloading! 🎉**
+## 🚧 Project status
+
+| Part | File | Status |
+|---|---|---|
+| Download module (platform routing, API calls, file saving) | `downloaders.js` | ✅ Written |
+| Configuration via environment variables | `config.js` | ✅ Done |
+| Deployment configs (Railway, Render, Procfile) | `railway.json`, `render.yaml`, `Procfile` | ✅ Ready |
+| Telegram bot logic (commands, link handling, sending videos) | `bot.js` | ⏳ Not implemented yet — currently only a placeholder |
+
+So the download module can be used on its own today. The Telegram side is the next step.
+
+## 🌐 Supported platforms
+
+| Platform | Method |
+|---|---|
+| Instagram (posts, reels) | RapidAPI — Instagram Downloader |
+| TeraBox | RapidAPI — TeraBox direct link generator |
+| TikTok (no watermark) | RapidAPI — TikTok Video No Watermark |
+| Facebook (videos, reels) | RapidAPI — Facebook Reel and Video Downloader |
+| Twitter / X | RapidAPI — Twitter Downloader |
+| YouTube | RapidAPI — YouTube MP3 (audio only) |
+| Anything else | RapidAPI — Social Media Video Downloader (generic fallback) |
+
+## ⚙️ How it works
+
+```
+link ──► downloadVideo(url, platform)
+            │
+            ├─ Instagram ─► Instagram API ─┐
+            ├─ TikTok ────► TikTok API ────┤
+            ├─ ...                         ├─► { success, videoUrl, title }
+            └─ other ─────► generic API ───┘
+                                                    │
+                                  downloadFile(videoUrl) ──► ./downloads/
+```
+
+Every downloader returns the same shape — `{ success, videoUrl, title }` on success or `{ success: false, error }` on failure — so the bot layer does not need to know which platform it is dealing with.
+
+## 🚀 Setup
+
+**Requirements:** Node.js 16+, a bot token from [@BotFather](https://t.me/botfather), a [RapidAPI](https://rapidapi.com/) key subscribed to the APIs listed above.
+
+```bash
+git clone https://github.com/abdrkhmnv/yangi-video-downloader-bot.git
+cd yangi-video-downloader-bot
+npm install
+cp .env.example .env   # then fill in the values
+```
+
+`.env`:
+
+```env
+TELEGRAM_BOT_TOKEN=your_telegram_bot_token_here
+RAPIDAPI_KEY=your_rapidapi_key_here
+```
+
+> Keys are read only from environment variables — never put a real token in `config.js` or commit `.env` (it is already in `.gitignore`).
+
+## 🧩 Using the download module
+
+```js
+const { downloadVideo, downloadFile } = require('./downloaders');
+
+const result = await downloadVideo('https://www.tiktok.com/@user/video/123', 'TikTok');
+if (result.success) {
+  const filePath = await downloadFile(result.videoUrl, 'video.mp4');
+  console.log('Saved to', filePath);
+} else {
+  console.error(result.error);
+}
+```
+
+## 📁 Project structure
+
+```
+├── bot.js             # Telegram bot entry point (placeholder for now)
+├── downloaders.js     # Per-platform download logic
+├── config.js          # Settings read from environment variables
+├── .env.example       # Environment variable template
+├── Procfile           # Worker process for Railway/Heroku
+├── railway.json       # Railway deploy config
+└── render.yaml        # Render deploy config
+```
+
+## 🗺 Roadmap
+
+- [ ] Telegram bot in `bot.js`: `/start`, `/help`, link detection, sending the video back
+- [ ] Automatic platform detection from the URL
+- [ ] Respect Telegram's 50 MB bot upload limit (send a link instead of a file when larger)
+- [ ] Clean up `downloads/` after sending
+
+## ⚠️ Limitations and disclaimer
+
+- Telegram bots can send files only up to **50 MB**.
+- Free RapidAPI plans have request limits.
+- Downloading content may violate the terms of service of these platforms. Only download content you own or have permission to use.
+
+## 🙏 Credits
+
+Based on the Omni-Saver idea. Uses [axios](https://github.com/axios/axios) and RapidAPI services.
+
+---
+
+<div align="center">
+
+Made by <a href="https://github.com/abdrkhmnv">@abdrkhmnv</a>
+
+</div>
